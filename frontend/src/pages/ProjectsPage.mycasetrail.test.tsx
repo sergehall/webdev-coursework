@@ -77,7 +77,7 @@ describe("MyCaseTrail project showcase", () => {
     expect(architectureButton).toHaveFocus();
   });
 
-  it("uses screenshot one for the cover and cycles through all six views in numeric order", async () => {
+  it("uses screenshot one for the cover and cycles through all eight views in numeric order", async () => {
     const user = userEvent.setup();
     render(<ProjectsPage />);
     const card = getMyCaseTrailCard();
@@ -86,26 +86,26 @@ describe("MyCaseTrail project showcase", () => {
     });
     expect(within(preview).getByRole("img")).toHaveAttribute(
       "src",
-      "/screenshots/projects/mycasetrail-card.webp?v=ca75b9a975b0"
+      "/screenshots/projects/mycasetrail-card.webp?v=c24548cfb0ee"
     );
 
     await user.click(preview);
     const dialog = screen.getByRole("dialog", {
       name: "MyCaseTrail screenshot preview",
     });
-    for (let number = 1; number <= 6; number++) {
-      expect(within(dialog).getByText(`${number} of 6`)).toBeInTheDocument();
+    for (let number = 1; number <= 8; number++) {
+      expect(within(dialog).getByText(`${number} of 8`)).toBeInTheDocument();
       expect(within(dialog).getByRole("img")).toHaveAttribute(
         "src",
-        `/screenshots/projects/mycasetrail-${number}.webp?v=ca75b9a975b0`
+        `/screenshots/projects/mycasetrail-${number}.webp?v=c24548cfb0ee`
       );
       await user.click(
         within(dialog).getByRole("button", { name: "Next screenshot" })
       );
     }
-    expect(within(dialog).getByText("1 of 6")).toBeInTheDocument();
+    expect(within(dialog).getByText("1 of 8")).toBeInTheDocument();
     await user.keyboard("{ArrowLeft}");
-    expect(within(dialog).getByText("6 of 6")).toBeInTheDocument();
+    expect(within(dialog).getByText("8 of 8")).toBeInTheDocument();
     await user.keyboard("{Escape}");
     expect(preview).toHaveFocus();
   });

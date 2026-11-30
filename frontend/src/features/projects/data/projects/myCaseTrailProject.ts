@@ -1,7 +1,7 @@
 import type { ProjectShowcaseItem } from "@/features/projects/data/projectShowcase.types";
 
 // Bump when replacing these public assets so browser and CDN caches refresh.
-const screenshotVersion = "ca75b9a975b0";
+const screenshotVersion = "c24548cfb0ee";
 
 export const myCaseTrailProject: ProjectShowcaseItem = {
   id: "mycasetrail",
@@ -18,31 +18,38 @@ export const myCaseTrailProject: ProjectShowcaseItem = {
   galleryImages: [
     {
       src: `/screenshots/projects/mycasetrail-2.webp?v=${screenshotVersion}`,
-      caption:
-        "My forms overview with applicant details and separate form progress",
+      caption: "Case overview with plan usage and workspace customization",
     },
     {
       src: `/screenshots/projects/mycasetrail-3.webp?v=${screenshotVersion}`,
       caption:
-        "Filing Packages with fictional demo documents and preparation statuses",
+        "My Forms Overview with progress and reviewed pages for each draft",
     },
     {
       src: `/screenshots/projects/mycasetrail-4.webp?v=${screenshotVersion}`,
-      caption: "Citizenship study chapters with individual practice progress",
+      caption: "Applicant profile details and a summary of form progress",
     },
     {
       src: `/screenshots/projects/mycasetrail-5.webp?v=${screenshotVersion}`,
-      caption: "Citizenship study flashcards with illustrated civics questions",
+      caption: "Citizenship study flashcard about U.S. national holidays",
     },
     {
       src: `/screenshots/projects/mycasetrail-6.webp?v=${screenshotVersion}`,
       caption:
-        "Case overview with separate form and citizenship-study progress",
+        "Sample I-589 package with an exhibit index and casebook preview",
+    },
+    {
+      src: `/screenshots/projects/mycasetrail-7.webp?v=${screenshotVersion}`,
+      caption: "I-765 draft answers alongside the employment authorization PDF",
+    },
+    {
+      src: `/screenshots/projects/mycasetrail-8.webp?v=${screenshotVersion}`,
+      caption: "Billing and payments with plan details and storage usage",
     },
   ],
   previewLabel: "Your immigration preparation workspace",
   previewDescription:
-    "Explore the public website, form overview, citizenship study, document packages, and case progress across six application views.",
+    "Explore the case dashboard, applicant profiles, form drafts, citizenship flashcards, document packages, and billing.",
   architectureTags: [
     "TypeScript pnpm monorepo",
     "Next.js gateway / NestJS services",
