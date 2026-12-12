@@ -10,7 +10,8 @@ export const opCosmetologyProject: ProjectShowcaseItem = {
   frameworks: ["Next.js", "NestJS"],
   summary:
     "A production full-stack platform for a Los Angeles esthetics practice, combining a responsive treatment and training website with secure identity, client account workflows, PostgreSQL persistence, and reliable transactional email.",
-  imageUrl: "/screenshots/projects/op-cosmetology.webp",
+  imageUrl: "/screenshots/projects/op-cosmetology.webp?v=bc61a639e7c5",
+  thumbnailUrl: "/screenshots/projects/op-cosmetology-card.webp",
   previewLabel: "Production esthetics business platform",
   previewDescription:
     "Explore consultation-led treatments and professional training, then use a protected account to manage profile details, preferences, inquiries, and personal offers.",
