@@ -1,6 +1,6 @@
 // src/create-quiz-app.ts
 import type { INestApplication } from "@nestjs/common";
-import * as cookieParser from "cookie-parser";
+import cookieParser = require("cookie-parser");
 import { configureCors } from "./bootstrap/configure-cors";
 import { configureSecurityHeaders } from "./bootstrap/security-headers";
 import { configureSwagger } from "./bootstrap/configure-swagger";

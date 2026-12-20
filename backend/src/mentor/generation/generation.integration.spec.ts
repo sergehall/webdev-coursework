@@ -430,8 +430,9 @@ integration("mentor generation ledger in disposable PostgreSQL", () => {
       ],
     }).compile();
     const app: INestApplication = module.createNestApplication();
-    await app.init();
     try {
+      // Keep Supertest on the same IPv4 loopback listener for the whole scenario.
+      await app.listen(0, "127.0.0.1");
       const path = `/api/mentor/conversations/${conversation.id}/messages`;
       const payload = {
         content: "How do I learn CSS?",
@@ -443,11 +444,12 @@ integration("mentor generation ledger in disposable PostgreSQL", () => {
         .set("origin", "http://mentor.test")
         .send(payload)
         .expect(401);
-      await request(app.getHttpServer())
+      const rejected = await request(app.getHttpServer())
         .post(path)
         .set("x-test-account", account)
         .send(payload)
         .expect(403);
+      expect(rejected.body.code).toBe("ORIGIN_REJECTED");
       process.env.AI_GENERATION_ENABLED = "false";
       const disabled = await request(app.getHttpServer())
         .post(path)

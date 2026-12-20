@@ -1,7 +1,7 @@
 const tseslint = require("typescript-eslint");
 const pluginTs = require("@typescript-eslint/eslint-plugin");
 const prettier = require("eslint-config-prettier");
-const importPlugin = require("eslint-plugin-import");
+const { importX } = require("eslint-plugin-import-x");
 const path = require("node:path");
 
 const base = require("../scripts/eslint-base.cjs");
@@ -28,7 +28,7 @@ module.exports = [
     },
     plugins: {
       "@typescript-eslint": pluginTs,
-      import: importPlugin,
+      "import-x": importX,
     },
     rules: {
       ...pluginTs.configs["eslint-recommended"].overrides[0].rules,
@@ -52,14 +52,14 @@ module.exports = [
         },
       ],
       "@typescript-eslint/consistent-type-imports": "warn",
-      "import/extensions": [
+      "import-x/extensions": [
         "error",
         "ignorePackages",
         { ts: "never", js: "never" },
       ],
     },
     settings: {
-      "import/resolver": { node: { extensions: [".js", ".ts"] } },
+      "import-x/resolver": { node: { extensions: [".js", ".ts"] } },
     },
   },
   {

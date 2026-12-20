@@ -5,7 +5,7 @@ import {
   type INestApplication,
 } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
-import * as request from "supertest";
+import request = require("supertest");
 import {
   DeleteObjectCommand,
   GetObjectCommand,
@@ -153,7 +153,7 @@ describe("Quiz API (e2e)", () => {
 
     app = moduleRef.createNestApplication();
     app = createApp(app);
-    await app.init();
+    await app.listen(0, "127.0.0.1");
   });
 
   afterAll(async () => {

@@ -129,7 +129,9 @@ export function registerMfaScenarios(
     const verified = await post("challenge", challengeCookie, {
       code: totp(setup.secret, currentStep + 1),
     }).expect(200);
-    cookie = cookieFrom(verified, "webdev_owner");
+    expect(cookieFrom(verified, "webdev_owner")).toMatch(
+      /^webdev_owner=[A-Za-z0-9_-]{43}$/
+    );
     await post("challenge", challengeCookie, { code: codes[0] }).expect(401);
 
     // Real OAuth callback: the linked provider cannot issue a full session before MFA.
@@ -176,9 +178,9 @@ export function registerMfaScenarios(
       post("challenge", challengeCookie, { code: codes[0] }),
     ]);
     expect(raced.map((value) => value.status).sort()).toEqual([200, 401]);
-    cookie = cookieFrom(
-      raced.find((value) => value.status === 200)!,
-      "webdev_owner"
+    const winner = raced.find((value) => value.status === 200)!;
+    expect(cookieFrom(winner, "webdev_owner")).toMatch(
+      /^webdev_owner=[A-Za-z0-9_-]{43}$/
     );
     pending = await login().expect(200);
     challengeCookie = cookieFrom(pending, "webdev_mfa");

@@ -99,7 +99,9 @@ export async function apiFetch<TResponse, TBody = undefined>(
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") {
       if (timedOut)
-        throw new Error(`Request timed out after ${timeoutMs}ms: ${endpoint}`);
+        throw new Error(`Request timed out after ${timeoutMs}ms: ${endpoint}`, {
+          cause: error,
+        });
       throw error;
     }
     throw error;

@@ -23,7 +23,7 @@ describe("account input validation over HTTP", () => {
     }).compile();
     app = module.createNestApplication();
     configureValidation(app);
-    await app.init();
+    await app.listen(0, "127.0.0.1");
   });
   beforeEach(() => {
     register.mockClear();

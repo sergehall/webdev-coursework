@@ -142,5 +142,8 @@ describe("apiFetch", () => {
     );
     await vi.advanceTimersByTimeAsync(50);
     await timedAssertion;
+    await expect(timedRequest).rejects.toMatchObject({
+      cause: { name: "AbortError" },
+    });
   });
 });

@@ -164,11 +164,11 @@ Redis sessions are not copied; sign in again if needed. PostgreSQL application
 records and its Docker volume remain intact.
 
 Unit tests:
-`yarn workspace backend test --runInBand --testPathPattern='analytics.service.spec.ts|auth-mail.spec.ts'`.
+`yarn workspace backend test --runInBand --testPathPatterns='analytics.service.spec.ts|auth-mail.spec.ts'`.
 The integration suite uses only a disposable PostgreSQL container at port 55439,
 database `owner_test`, password `test-local-only`. It truncates its own test
 tables; never point it at local application data or production. Run with
-`OWNER_INTEGRATION_TEST=true yarn workspace backend test --runInBand --testPathPattern=analytics.integration.spec.ts`.
+`OWNER_INTEGRATION_TEST=true yarn workspace backend test --runInBand --testPathPatterns=analytics.integration.spec.ts`.
 For concurrent test work, `OWNER_INTEGRATION_PORT` selects a separate disposable
 PostgreSQL container; the host, test database and credentials remain fixed. It
 checks registration/confirmation/reset, replay, transactional rollback, SMTP

@@ -273,7 +273,7 @@ export class OwnerAccess {
           .stateStore()
           .get(`${PREFIX}:session:${this.context.digest(token)}`)
       : null;
-    let session: OwnerSession | null = null;
+    let session: OwnerSession | null;
     try {
       session = raw ? (JSON.parse(raw) as OwnerSession) : null;
     } catch {

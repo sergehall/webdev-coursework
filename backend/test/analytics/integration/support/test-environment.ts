@@ -106,7 +106,7 @@ export function setupAnalyticsIntegration(): AnalyticsIntegrationContextProvider
       ],
     }).compile();
     app = createApp(module.createNestApplication());
-    await app.init();
+    await app.listen(0, "127.0.0.1");
     service = app.get(AnalyticsService);
     Object.assign(app.get(AuthMailService), {
       provider: { send: jest.fn().mockResolvedValue(undefined) },

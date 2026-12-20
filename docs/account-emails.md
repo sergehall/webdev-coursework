@@ -90,7 +90,7 @@ database, or send email.
 Run focused validation with:
 
 ```sh
-yarn workspace backend test --runInBand --testPathPattern='auth-mail|smtp-mail.provider|account.service.spec'
+yarn workspace backend test --runInBand --testPathPatterns='auth-mail|smtp-mail.provider|account.service.spec'
 yarn workspace backend typecheck
 ```
 

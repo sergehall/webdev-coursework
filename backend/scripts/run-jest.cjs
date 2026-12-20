@@ -9,7 +9,7 @@ const hasWorkerMode = args.some(
     arg.startsWith("--maxWorkers=")
 );
 
-// Jest 29 workers hit Node 24/Yarn PnP's ESM translator path in this repo.
+// Keep the serial default for Node 24/Yarn PnP unless the caller requests workers.
 const stableArgs = hasWorkerMode ? args : ["--runInBand", ...args];
 
 process.argv = [

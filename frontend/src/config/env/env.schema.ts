@@ -1,6 +1,6 @@
 // frontend/src/config/env/env.schema.ts
-import { z } from "../zod";
-import { normalizeApiOrigin } from "../../api/request-url";
+import { z } from "../zod.ts";
+import { normalizeApiOrigin } from "../../api/request-url.ts";
 
 const apiOriginSchema = z.string().refine((value) => {
   try {

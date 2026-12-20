@@ -49,7 +49,7 @@ Use a disposable PostgreSQL container at `127.0.0.1:55439`, with database
 
 ```sh
 OWNER_INTEGRATION_TEST=true yarn workspace backend test --runInBand \
-  --testPathPattern=analytics.integration.spec.ts
+  --testPathPatterns=analytics.integration.spec.ts
 ```
 
 `OWNER_INTEGRATION_PORT` selects a different port on a separate disposable

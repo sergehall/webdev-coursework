@@ -243,14 +243,16 @@ integration("mentor workspace PostgreSQL integration", () => {
       ],
     }).compile();
     const app: INestApplication = module.createNestApplication();
-    await app.init();
     try {
+      // Keep Supertest on the same IPv4 loopback listener for the whole scenario.
+      await app.listen(0, "127.0.0.1");
       const server = app.getHttpServer();
       const denied = await request(server)
         .get("/api/mentor/bootstrap")
         .expect(401);
       expect(denied.body.code).toBe("SIGN_IN_REQUIRED");
       expect(denied.headers["cache-control"]).toContain("no-store");
+      expect(server.address()).toMatchObject({ address: "127.0.0.1" });
       await request(server).get("/api/mentor/pathway/summary").expect(401);
       const emptySummary = await request(server)
         .get("/api/mentor/pathway/summary")
@@ -258,11 +260,12 @@ integration("mentor workspace PostgreSQL integration", () => {
         .expect(200);
       expect(emptySummary.body).toMatchObject({ version: 0, total: 0 });
       expect(emptySummary.headers["cache-control"]).toContain("no-store");
-      await request(server)
+      const rejected = await request(server)
         .put("/api/mentor/profile")
         .set("x-test-account", charlie)
         .send({ goal: "frontend" })
         .expect(403);
+      expect(rejected.body.code).toBe("ORIGIN_REJECTED");
       const saved = await request(server)
         .put("/api/mentor/profile")
         .set("x-test-account", charlie)

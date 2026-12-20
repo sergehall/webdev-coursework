@@ -1,12 +1,12 @@
 import tseslintPlugin from "@typescript-eslint/eslint-plugin";
 import tseslintParser from "@typescript-eslint/parser";
-import reactPlugin from "eslint-plugin-react";
 import reactHooksPlugin from "eslint-plugin-react-hooks";
 import vitestPlugin from "@vitest/eslint-plugin";
 import importPlugin from "eslint-plugin-import-x";
 import prettierConfig from "eslint-config-prettier";
 
 import base from "../scripts/eslint-base.cjs";
+import reactPlugin from "../scripts/eslint-react.mjs";
 
 export default [
   { ignores: base.generatedIgnores },
@@ -71,7 +71,6 @@ export default [
       "import-x": importPlugin,
     },
     rules: {
-      "react/prop-types": "off",
       "react/no-children-prop": "error",
       "react/require-render-return": "error",
       "react/jsx-no-undef": "error",
@@ -92,7 +91,6 @@ export default [
         },
       ],
     },
-    settings: { react: { version: "detect" } },
   },
   {
     files: ["**/*.{test,spec}.{js,jsx,ts,tsx}", "setupTests.ts", "src/test/**"],

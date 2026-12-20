@@ -7,9 +7,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 
-import { envSchema } from "./src/config/env/env.schema";
-import { buildContentSecurityPolicy } from "./content-security-policy";
-import { workerContentSecurityPolicy } from "./worker-content-security-policy";
+import { envSchema } from "./src/config/env/env.schema.ts";
+import { buildContentSecurityPolicy } from "./content-security-policy.ts";
+import { workerContentSecurityPolicy } from "./worker-content-security-policy.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
